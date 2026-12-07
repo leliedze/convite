@@ -255,6 +255,9 @@ button{
 
 <body>
 
+<audio id="musica" src="careless-whisper.mpeg" preload="auto"></audio>
+
+
 <div class="container" id="tela1">
 
  <div class="topo-gifs">
@@ -328,6 +331,26 @@ button{
 </div>
 
 <script>
+
+const musica = document.getElementById("musica");
+
+// Reproduz somente o trecho entre 0 e 25 segundos, reiniciando esse trecho em loop.
+musica.addEventListener("timeupdate", function(){
+ if(musica.currentTime >= 25){
+  musica.currentTime = 0;
+  musica.play();
+ }
+});
+
+// Tenta iniciar automaticamente. Se o navegador bloquear o áudio,
+// a primeira interação do usuário inicia a música.
+musica.play().catch(() => {
+ document.addEventListener("pointerdown", function iniciarMusica(){
+  musica.play().catch(() => {});
+ }, { once:true, capture:true });
+});
+
+
 
 const nao = document.getElementById('nao');
 
