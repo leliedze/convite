@@ -197,3 +197,329 @@ button{
 
  box-shadow:
  0 0 20px rgba(0,210,106,.5);
+}
+
+#nao{
+
+ position:fixed;
+
+ background:#ff2f59;
+
+ color:white;
+
+ z-index:9999;
+}
+
+#tela2{
+
+ display:none;
+}
+
+.confete{
+
+ position:fixed;
+
+ top:-50px;
+
+ z-index:99999;
+
+ pointer-events:none;
+
+ animation:cair linear forwards;
+}
+
+@keyframes cair{
+
+ 0%{
+
+ transform:
+ translateY(-50px)
+ rotate(0deg);
+
+ opacity:1;
+ }
+
+ 100%{
+
+ transform:
+ translateY(120vh)
+ rotate(720deg);
+
+ opacity:0;
+ }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<audio id="musica" preload="auto">
+ <source src="Careless-whisper.mpeg" type="audio/mpeg">
+</audio>
+
+<div class="container" id="tela1">
+
+ <div class="topo-gifs">
+
+ <img src="esqueleto.gif" class="gif-topo">
+
+ <img src="sax.gif" class="gif-topo">
+
+ </div>
+
+ <h1>💖 CONVITE ESPECIAL 💖</h1>
+
+ <p class="sub">
+
+ Você é uma pessoa incrível,
+
+ por isso gostaria de te convidar
+
+ para um dia especial! 💕
+
+ </p>
+
+ <div class="area-info">
+
+ <img src="gato-preto.png" class="gato-preto">
+
+ <div class="info">
+
+ 📍 Local: Sol y Sombra
+
+ <br><br>
+
+ 🕗 Horário: ~20:00
+
+ <br><br>
+
+ 📅 Data: 18/dezembro/2026
+
+ </div>
+
+ <img src="passarinho.png" class="lateral">
+
+ </div>
+
+ <div class="area-final">
+
+ <img src="cachorro.gif" class="gif-porta">
+
+ <button id="sim">
+ 💖 Sim
+ </button>
+
+ <img src="gato-branco.png" class="gato-final">
+
+ </div>
+
+</div>
+
+<button id="nao">❌ Não</button>
+
+<div class="container" id="tela2">
+
+ <h1>🥳 OBAAAAAA 🥳</h1>
+
+ <p class="sub">
+
+ Sua presença foi confirmada com sucesso 😌✨
+
+ </p>
+
+</div>
+
+<script>
+
+const musica = document.getElementById('musica');
+const LIMITE_SEGUNDOS = 25;
+
+musica.addEventListener('timeupdate', () => {
+ if (musica.currentTime >= LIMITE_SEGUNDOS) {
+ musica.currentTime = 0;
+ musica.play().catch(() => {});
+ }
+});
+
+function tocarMusica() {
+ if (musica.paused) {
+ musica.play().catch(() => {});
+ }
+}
+
+window.addEventListener('load', tocarMusica);
+document.addEventListener('click', tocarMusica, { once: true });
+document.addEventListener('touchstart', tocarMusica, { once: true });
+
+const nao = document.getElementById('nao');
+
+let escala = 1;
+
+nao.style.left = '70%';
+nao.style.top = '85%';
+
+function chuvaDeConfetes(){
+
+ const emojis = [
+ "🎉",
+ "🎊",
+ "💖",
+ "💕",
+ "🌸",
+ "✨",
+ "💘"
+ ];
+
+ for(let i = 0; i < 150; i++){
+
+ const confete =
+ document.createElement("div");
+
+ confete.className =
+ "confete";
+
+ confete.innerHTML =
+ emojis[
+ Math.floor(
+ Math.random() *
+ emojis.length
+ )
+ ];
+
+ confete.style.left =
+ Math.random() * 100 + "vw";
+
+ confete.style.fontSize =
+ (Math.random() * 25 + 15) + "px";
+
+ confete.style.animationDuration =
+ (Math.random() * 2 + 2) + "s";
+
+ document.body.appendChild(confete);
+
+ setTimeout(() => {
+
+ confete.remove();
+
+ }, 4500);
+ }
+}
+
+function fugir(){
+
+ const largura =
+ window.innerWidth -
+ nao.offsetWidth;
+
+ const altura =
+ window.innerHeight -
+ nao.offsetHeight;
+
+ const x =
+ Math.random() * largura;
+
+ const y =
+ Math.random() * altura;
+
+ nao.style.left =
+ x + "px";
+
+ nao.style.top =
+ y + "px";
+
+ escala *= 0.90;
+
+ if(escala < 0.25){
+
+ escala = 0.25;
+ }
+
+ nao.style.transform =
+ scale(${escala});
+}
+
+nao.addEventListener(
+ "mouseenter",
+ fugir
+);
+
+nao.addEventListener(
+ "touchstart",
+ function(e){
+
+ e.preventDefault();
+
+ fugir();
+ }
+);
+
+document.addEventListener(
+ "touchmove",
+ function(e){
+
+ const toque =
+ e.touches[0];
+
+ const rect =
+ nao.getBoundingClientRect();
+
+ const centroX =
+ rect.left + rect.width / 2;
+
+ const centroY =
+ rect.top + rect.height / 2;
+
+ const distancia =
+ Math.hypot(
+ toque.clientX - centroX,
+ toque.clientY - centroY
+ );
+
+ if(distancia < 120){
+
+ fugir();
+ }
+ }
+);
+
+document
+.getElementById("sim")
+.addEventListener(
+"click",
+
+function(){
+
+ tocarMusica();
+ chuvaDeConfetes();
+
+ setTimeout(() => {
+
+ alert(
+ "Excelente notícia, nos vemos em breve ❤️"
+ );
+
+ document
+ .getElementById("tela1")
+ .style.display =
+ "none";
+
+ document
+ .getElementById("nao")
+ .style.display =
+ "none";
+
+ document
+ .getElementById("tela2")
+ .style.display =
+ "block";
+
+ }, 1800);
+
+});
+
+</script>
+
+</body>
+</html>
