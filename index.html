@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -10,225 +10,243 @@
 <style>
 
 *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
 }
 
 body{
 
-    min-height:100vh;
+ min-height:100vh;
 
-    display:flex;
-    justify-content:center;
-    align-items:center;
+ display:flex;
+ justify-content:center;
+ align-items:center;
 
-    padding:15px;
+ padding:15px;
 
-    font-family:"Comic Sans MS", cursive;
+ font-family:"Comic Sans MS", cursive;
 
-    background:
-    linear-gradient(
-        135deg,
-        #ffd6eb,
-        #ffc6e5,
-        #ffb3dd,
-        #ff9ed1,
-        #ffd6eb
-    );
+ background:
+ linear-gradient(
+ 135deg,
+ #ffd6eb,
+ #ffc6e5,
+ #ffb3dd,
+ #ff9ed1,
+ #ffd6eb
+ );
 
-    overflow-x:hidden;
+ overflow-x:hidden;
 }
 
 .container{
 
-    width:100%;
-    max-width:800px;
+ width:100%;
+ max-width:800px;
 
-    background:#ffd0e7;
+ background:#ffd0e7;
 
-    border:8px solid #ff69b4;
+ border:8px solid #ff69b4;
 
-    border-radius:30px;
+ border-radius:30px;
 
-    padding:25px;
+ padding:25px;
 
-    text-align:center;
+ text-align:center;
 
-    box-shadow:
-    0 0 35px rgba(255,20,147,.35);
+ box-shadow:
+ 0 0 35px rgba(255,20,147,.35);
 }
 
 .topo-gifs{
 
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
 
-    margin-bottom:10px;
+ margin-bottom:10px;
 }
 
 .gif-topo{
 
-    width:90px;
-    height:auto;
+ width:90px;
+ height:auto;
 }
 
 h1{
 
-    color:#ff1493;
+ color:#ff1493;
 
-    font-size:clamp(2rem,8vw,4rem);
+ font-size:clamp(2rem,8vw,4rem);
 
-    text-shadow:
-        2px 2px white,
-        4px 4px #ff69b4;
+ text-shadow:
+ 2px 2px white,
+ 4px 4px #ff69b4;
 
-    margin-bottom:15px;
+ margin-bottom:15px;
 }
 
 .sub{
 
-    color:#7a004d;
+ color:#7a004d;
 
-    font-size:22px;
+ font-size:22px;
 
-    line-height:1.6;
+ line-height:1.6;
 
-    margin-bottom:25px;
+ margin-bottom:12px;
 }
 
 .area-info{
 
-    display:flex;
-    justify-content:center;
-    align-items:center;
+ display:flex;
 
-    gap:12px;
+ justify-content:center;
 
-    margin-bottom:20px;
+ align-items:center;
+
+ gap:12px;
+
+ margin-bottom:20px;
 }
 
 .lateral{
 
-    width:95px;
-    height:auto;
+ width:95px;
+
+ height:auto;
+}
+
+.gato-preto{
+
+ width:105px;
+
+ height:auto;
 }
 
 .info{
 
-    flex:1;
+ flex:1;
 
-    background:#ffc9e3;
+ background:#ffc9e3;
 
-    border-radius:20px;
+ border-radius:20px;
 
-    padding:20px;
+ padding:20px;
 
-    font-size:22px;
+ font-size:22px;
 
-    color:#c71585;
+ color:#c71585;
 
-    font-weight:bold;
+ font-weight:bold;
 
-    box-shadow:
-    0 0 12px rgba(255,20,147,.15);
+ box-shadow:
+ 0 0 12px rgba(255,20,147,.15);
 }
 
 .area-final{
 
-    display:flex;
-    flex-direction:column;
-    align-items:center;
+ display:flex;
 
-    gap:15px;
+ justify-content:center;
+
+ align-items:center;
+
+ gap:20px;
+
+ flex-wrap:wrap;
+
+ margin-top:10px;
 }
 
 .gif-porta{
 
-    width:170px;
-    height:auto;
+ width:120px;
+
+ height:auto;
 }
 
 .gato-final{
 
-    width:120px;
-    height:auto;
+ width:90px;
+
+ height:auto;
 }
 
 button{
 
-    border:none;
+ border:none;
 
-    border-radius:16px;
+ border-radius:16px;
 
-    padding:15px 35px;
+ padding:15px 35px;
 
-    font-size:22px;
+ font-size:22px;
 
-    font-weight:bold;
+ font-weight:bold;
 
-    cursor:pointer;
+ cursor:pointer;
 }
 
 #sim{
 
-    background:#00d26a;
+ background:#00d26a;
 
-    color:white;
+ color:white;
 
-    box-shadow:
-    0 0 20px rgba(0,210,106,.5);
+ box-shadow:
+ 0 0 20px rgba(0,210,106,.5);
 }
 
 #nao{
 
-    position:fixed;
+ position:fixed;
 
-    background:#ff2f59;
+ background:#ff2f59;
 
-    color:white;
+ color:white;
 
-    z-index:9999;
+ z-index:9999;
 }
 
 #tela2{
 
-    display:none;
+ display:none;
 }
 
 .confete{
 
-    position:fixed;
+ position:fixed;
 
-    top:-50px;
+ top:-50px;
 
-    z-index:99999;
+ z-index:99999;
 
-    pointer-events:none;
+ pointer-events:none;
 
-    animation:cair linear forwards;
+ animation:cair linear forwards;
 }
 
 @keyframes cair{
 
-    0%{
+ 0%{
 
-        transform:
-        translateY(-50px)
-        rotate(0deg);
+ transform:
+ translateY(-50px)
+ rotate(0deg);
 
-        opacity:1;
-    }
+ opacity:1;
+ }
 
-    100%{
+ 100%{
 
-        transform:
-        translateY(120vh)
-        rotate(720deg);
+ transform:
+ translateY(120vh)
+ rotate(720deg);
 
-        opacity:0;
-    }
+ opacity:0;
+ }
 }
 
 </style>
@@ -239,57 +257,59 @@ button{
 
 <div class="container" id="tela1">
 
-    <div class="topo-gifs">
+ <div class="topo-gifs">
 
-        <img src="esqueleto.gif" class="gif-topo">
+ <img src="esqueleto.gif" class="gif-topo">
 
-        <img src="sax.gif" class="gif-topo">
+ <img src="sax.gif" class="gif-topo">
 
-    </div>
+ </div>
 
-    <h1>💖 CONVITE ESPECIAL 💖</h1>
+ <h1>💖 CONVITE ESPECIAL 💖</h1>
 
-    <p class="sub">
+ <p class="sub">
 
-        Você é uma pessoa incrível,
-        por isso gostaria de te convidar
-        para um dia especial! 💕
+ Você é uma pessoa incrível,
 
-    </p>
+ por isso gostaria de te convidar
 
-    <div class="area-info">
+ para um dia especial! 💕
 
-        <img src="gato-preto.png" class="lateral">
+ </p>
 
-        <div class="info">
+ <div class="area-info">
 
-            📍 Local: Sol y Sombra
+ <img src="gato-preto.png" class="gato-preto">
 
-            <br><br>
+ <div class="info">
 
-            🕗 Horário: ~20:00
+ 📍 Local: Sol y Sombra
 
-            <br><br>
+ <br><br>
 
-            📅 Data: 18/dezembro/2026
+ 🕗 Horário: ~20:00
 
-        </div>
+ <br><br>
 
-        <img src="passarinho.png" class="lateral">
+ 📅 Data: 18/dezembro/2026
 
-    </div>
+ </div>
 
-    <div class="area-final">
+ <img src="passarinho.png" class="lateral">
 
-        <img src="cachorro.gif" class="gif-porta">
+ </div>
 
-        <button id="sim">
-            💖 Sim
-        </button>
+ <div class="area-final">
 
-        <img src="gato-branco.png" class="gato-final">
+ <img src="cachorro.gif" class="gif-porta">
 
-    </div>
+ <button id="sim">
+ 💖 Sim
+ </button>
+
+ <img src="gato-branco.png" class="gato-final">
+
+ </div>
 
 </div>
 
@@ -297,13 +317,13 @@ button{
 
 <div class="container" id="tela2">
 
-    <h1>🥳 OBAAAAAA 🥳</h1>
+ <h1>🥳 OBAAAAAA 🥳</h1>
 
-    <p class="sub">
+ <p class="sub">
 
-        Sua presença foi confirmada com sucesso 😌✨
+ Sua presença foi confirmada com sucesso 😌✨
 
-    </p>
+ </p>
 
 </div>
 
@@ -318,129 +338,126 @@ nao.style.top = '85%';
 
 function chuvaDeConfetes(){
 
-    const emojis = [
+ const emojis = [
+ "🎉",
+ "🎊",
+ "💖",
+ "💕",
+ "🌸",
+ "✨",
+ "💘"
+ ];
 
-        "🎉",
-        "🎊",
-        "💖",
-        "💕",
-        "🌸",
-        "✨",
-        "💘"
+ for(let i = 0; i < 150; i++){
 
-    ];
+ const confete =
+ document.createElement("div");
 
-    for(let i = 0; i < 150; i++){
+ confete.className =
+ "confete";
 
-        const confete =
-        document.createElement("div");
+ confete.innerHTML =
+ emojis[
+ Math.floor(
+ Math.random() *
+ emojis.length
+ )
+ ];
 
-        confete.className =
-        "confete";
+ confete.style.left =
+ Math.random() * 100 + "vw";
 
-        confete.innerHTML =
-        emojis[
-            Math.floor(
-                Math.random() *
-                emojis.length
-            )
-        ];
+ confete.style.fontSize =
+ (Math.random() * 25 + 15) + "px";
 
-        confete.style.left =
-        Math.random() * 100 + "vw";
+ confete.style.animationDuration =
+ (Math.random() * 2 + 2) + "s";
 
-        confete.style.fontSize =
-        (Math.random() * 25 + 15) + "px";
+ document.body.appendChild(confete);
 
-        confete.style.animationDuration =
-        (Math.random() * 2 + 2) + "s";
+ setTimeout(() => {
 
-        document.body.appendChild(confete);
+ confete.remove();
 
-        setTimeout(() => {
-
-            confete.remove();
-
-        }, 4500);
-    }
+ }, 4500);
+ }
 }
 
 function fugir(){
 
-    const largura =
-    window.innerWidth -
-    nao.offsetWidth;
+ const largura =
+ window.innerWidth -
+ nao.offsetWidth;
 
-    const altura =
-    window.innerHeight -
-    nao.offsetHeight;
+ const altura =
+ window.innerHeight -
+ nao.offsetHeight;
 
-    const x =
-    Math.random() * largura;
+ const x =
+ Math.random() * largura;
 
-    const y =
-    Math.random() * altura;
+ const y =
+ Math.random() * altura;
 
-    nao.style.left =
-    x + "px";
+ nao.style.left =
+ x + "px";
 
-    nao.style.top =
-    y + "px";
+ nao.style.top =
+ y + "px";
 
-    escala *= 0.90;
+ escala *= 0.90;
 
-    if(escala < 0.25){
+ if(escala < 0.25){
 
-        escala = 0.25;
+ escala = 0.25;
+ }
 
-    }
-
-    nao.style.transform =
-    `scale(${escala})`;
+ nao.style.transform =
+ `scale(${escala})`;
 }
 
 nao.addEventListener(
-    "mouseenter",
-    fugir
+ "mouseenter",
+ fugir
 );
 
 nao.addEventListener(
-    "touchstart",
-    function(e){
+ "touchstart",
+ function(e){
 
-        e.preventDefault();
+ e.preventDefault();
 
-        fugir();
-    }
+ fugir();
+ }
 );
 
 document.addEventListener(
-    "touchmove",
-    function(e){
+ "touchmove",
+ function(e){
 
-        const toque =
-        e.touches[0];
+ const toque =
+ e.touches[0];
 
-        const rect =
-        nao.getBoundingClientRect();
+ const rect =
+ nao.getBoundingClientRect();
 
-        const centroX =
-        rect.left + rect.width / 2;
+ const centroX =
+ rect.left + rect.width / 2;
 
-        const centroY =
-        rect.top + rect.height / 2;
+ const centroY =
+ rect.top + rect.height / 2;
 
-        const distancia =
-        Math.hypot(
-            toque.clientX - centroX,
-            toque.clientY - centroY
-        );
+ const distancia =
+ Math.hypot(
+ toque.clientX - centroX,
+ toque.clientY - centroY
+ );
 
-        if(distancia < 120){
+ if(distancia < 120){
 
-            fugir();
-        }
-    }
+ fugir();
+ }
+ }
 );
 
 document
@@ -450,30 +467,30 @@ document
 
 function(){
 
-    chuvaDeConfetes();
+ chuvaDeConfetes();
 
-    setTimeout(() => {
+ setTimeout(() => {
 
-        alert(
-            "Excelente notícia, nos vemos em breve ❤️"
-        );
+ alert(
+ "Excelente notícia, nos vemos em breve ❤️"
+ );
 
-        document
-        .getElementById("tela1")
-        .style.display =
-        "none";
+ document
+ .getElementById("tela1")
+ .style.display =
+ "none";
 
-        document
-        .getElementById("nao")
-        .style.display =
-        "none";
+ document
+ .getElementById("nao")
+ .style.display =
+ "none";
 
-        document
-        .getElementById("tela2")
-        .style.display =
-        "block";
+ document
+ .getElementById("tela2")
+ .style.display =
+ "block";
 
-    }, 1800);
+ }, 1800);
 
 });
 
