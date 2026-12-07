@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>💖 Convite Especial 💖</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:15px;
+
+    font-family:"Comic Sans MS", cursive;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ffd6eb,
+        #ffc6e5,
+        #ffb3dd,
+        #ff9ed1,
+        #ffd6eb
+    );
+
+    overflow-x:hidden;
+}
+
+.container{
+
+    width:100%;
+    max-width:800px;
+
+    background:#ffd0e7;
+
+    border:8px solid #ff69b4;
+
+    border-radius:30px;
+
+    padding:25px;
+
+    text-align:center;
+
+    box-shadow:
+    0 0 35px rgba(255,20,147,.35);
+}
+
+.topo-gifs{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:10px;
+}
+
+.gif-topo{
+
+    width:90px;
+    height:auto;
+}
+
+h1{
+
+    color:#ff1493;
+
+    font-size:clamp(2rem,8vw,4rem);
+
+    text-shadow:
+        2px 2px white,
+        4px 4px #ff69b4;
+
+    margin-bottom:15px;
+}
+
+.sub{
+
+    color:#7a004d;
+
+    font-size:22px;
+
+    line-height:1.6;
+
+    margin-bottom:25px;
+}
+
+.area-info{
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    gap:12px;
+
+    margin-bottom:20px;
+}
+
+.lateral{
+
+    width:95px;
+    height:auto;
+}
+
+.info{
+
+    flex:1;
+
+    background:#ffc9e3;
+
+    border-radius:20px;
+
+    padding:20px;
+
+    font-size:22px;
+
+    color:#c71585;
+
+    font-weight:bold;
+
+    box-shadow:
+    0 0 12px rgba(255,20,147,.15);
+}
+
+.area-final{
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    gap:15px;
+}
+
+.gif-porta{
+
+    width:170px;
+    height:auto;
+}
+
+.gato-final{
+
+    width:120px;
+    height:auto;
+}
+
+button{
+
+    border:none;
+
+    border-radius:16px;
+
+    padding:15px 35px;
+
+    font-size:22px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+}
+
+#sim{
+
+    background:#00d26a;
+
+    color:white;
+
+    box-shadow:
+    0 0 20px rgba(0,210,106,.5);
+}
+
+#nao{
+
+    position:fixed;
+
+    background:#ff2f59;
+
+    color:white;
+
+    z-index:9999;
+}
+
+#tela2{
+
+    display:none;
+}
+
+.confete{
+
+    position:fixed;
+
+    top:-50px;
+
+    z-index:99999;
+
+    pointer-events:none;
+
+    animation:cair linear forwards;
+}
+
+@keyframes cair{
+
+    0%{
+
+        transform:
+        translateY(-50px)
+        rotate(0deg);
+
+        opacity:1;
+    }
+
+    100%{
+
+        transform:
+        translateY(120vh)
+        rotate(720deg);
+
+        opacity:0;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container" id="tela1">
+
+    <div class="topo-gifs">
+
+        <img src="esqueleto.gif" class="gif-topo">
+
+        <img src="sax.gif" class="gif-topo">
+
+    </div>
+
+    <h1>💖 CONVITE ESPECIAL 💖</h1>
+
+    <p class="sub">
+
+        Você é uma pessoa incrível,
+        por isso gostaria de te convidar
+        para um dia especial! 💕
+
+    </p>
+
+    <div class="area-info">
+
+        <img src="gato-preto.png" class="lateral">
+
+        <div class="info">
+
+            📍 Local: Sol y Sombra
+
+            <br><br>
+
+            🕗 Horário: ~20:00
+
+            <br><br>
+
+            📅 Data: 18/dezembro/2026
+
+        </div>
+
+        <img src="passarinho.png" class="lateral">
+
+    </div>
+
+    <div class="area-final">
+
+        <img src="cachorro.gif" class="gif-porta">
+
+        <button id="sim">
+            💖 Sim
+        </button>
+
+        <img src="gato-branco.png" class="gato-final">
+
+    </div>
+
+</div>
+
+<button id="nao">❌ Não</button>
+
+<div class="container" id="tela2">
+
+    <h1>🥳 OBAAAAAA 🥳</h1>
+
+    <p class="sub">
+
+        Sua presença foi confirmada com sucesso 😌✨
+
+    </p>
+
+</div>
+
+<script>
+
+const nao = document.getElementById('nao');
+
+let escala = 1;
+
+nao.style.left = '70%';
+nao.style.top = '85%';
+
+function chuvaDeConfetes(){
+
+    const emojis = [
+
+        "🎉",
+        "🎊",
+        "💖",
+        "💕",
+        "🌸",
+        "✨",
+        "💘"
+
+    ];
+
+    for(let i = 0; i < 150; i++){
+
+        const confete =
+        document.createElement("div");
+
+        confete.className =
+        "confete";
+
+        confete.innerHTML =
+        emojis[
+            Math.floor(
+                Math.random() *
+                emojis.length
+            )
+        ];
+
+        confete.style.left =
+        Math.random() * 100 + "vw";
+
+        confete.style.fontSize =
+        (Math.random() * 25 + 15) + "px";
+
+        confete.style.animationDuration =
+        (Math.random() * 2 + 2) + "s";
+
+        document.body.appendChild(confete);
+
+        setTimeout(() => {
+
+            confete.remove();
+
+        }, 4500);
+    }
+}
+
+function fugir(){
+
+    const largura =
+    window.innerWidth -
+    nao.offsetWidth;
+
+    const altura =
+    window.innerHeight -
+    nao.offsetHeight;
+
+    const x =
+    Math.random() * largura;
+
+    const y =
+    Math.random() * altura;
+
+    nao.style.left =
+    x + "px";
+
+    nao.style.top =
+    y + "px";
+
+    escala *= 0.90;
+
+    if(escala < 0.25){
+
+        escala = 0.25;
+
+    }
+
+    nao.style.transform =
+    `scale(${escala})`;
+}
+
+nao.addEventListener(
+    "mouseenter",
+    fugir
+);
+
+nao.addEventListener(
+    "touchstart",
+    function(e){
+
+        e.preventDefault();
+
+        fugir();
+    }
+);
+
+document.addEventListener(
+    "touchmove",
+    function(e){
+
+        const toque =
+        e.touches[0];
+
+        const rect =
+        nao.getBoundingClientRect();
+
+        const centroX =
+        rect.left + rect.width / 2;
+
+        const centroY =
+        rect.top + rect.height / 2;
+
+        const distancia =
+        Math.hypot(
+            toque.clientX - centroX,
+            toque.clientY - centroY
+        );
+
+        if(distancia < 120){
+
+            fugir();
+        }
+    }
+);
+
+document
+.getElementById("sim")
+.addEventListener(
+"click",
+
+function(){
+
+    chuvaDeConfetes();
+
+    setTimeout(() => {
+
+        alert(
+            "Excelente notícia, nos vemos em breve ❤️"
+        );
+
+        document
+        .getElementById("tela1")
+        .style.display =
+        "none";
+
+        document
+        .getElementById("nao")
+        .style.display =
+        "none";
+
+        document
+        .getElementById("tela2")
+        .style.display =
+        "block";
+
+    }, 1800);
+
+});
+
+</script>
+
+</body>
+</html>
