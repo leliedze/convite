@@ -422,13 +422,11 @@ function fugir(){
 
  escala *= 0.90;
 
- if(escala < 0.25){
-
+if(escala < 0.25){
  escala = 0.25;
- }
+}
 
- nao.style.transform =
- scale(${escala});
+nao.style.transform = `scale(${escala})`;
 }
 
 nao.addEventListener(
