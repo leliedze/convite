@@ -120,7 +120,7 @@ h1{
 
 .gato-preto{
 
- width:105px;
+ width:150px;
 
  height:auto;
 }
@@ -272,11 +272,11 @@ button{
 
  <p class="sub">
 
- Você é uma pessoa incrível,
+Gostaria de te chamar para sairmos e nos conhecermos melhor,
 
- por isso gostaria de te convidar
+por isso gostaria de te convidar
 
- para um dia especial! 💕
+para um dia especial! 💕
 
  </p>
 
@@ -340,14 +340,6 @@ musica.addEventListener("timeupdate", function(){
   musica.currentTime = 0;
   musica.play();
  }
-});
-
-// Tenta iniciar automaticamente. Se o navegador bloquear o áudio,
-// a primeira interação do usuário inicia a música.
-musica.play().catch(() => {
- document.addEventListener("pointerdown", function iniciarMusica(){
-  musica.play().catch(() => {});
- }, { once:true, capture:true });
 });
 
 
@@ -436,7 +428,7 @@ function fugir(){
  }
 
  nao.style.transform =
- `scale(${escala})`;
+ scale(${escala});
 }
 
 nao.addEventListener(
@@ -489,6 +481,10 @@ document
 "click",
 
 function(){
+
+ // Inicia a música exclusivamente ao clicar em SIM.
+ musica.currentTime = 0;
+ musica.play().catch(() => {});
 
  chuvaDeConfetes();
 
